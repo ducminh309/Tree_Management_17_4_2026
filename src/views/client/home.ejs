@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tree Shop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+
+<!-- HEADER -->
+<%- include('../partials/header') %>
+
+<!-- HERO -->
+<div class="bg-green-600 text-white py-12 text-center">
+    <h1 class="text-4xl font-bold">Tree Shop 🌿</h1>
+    <p class="mt-2 text-lg">Bringing nature into your living space, creating a fresh and peaceful environment every day</p>
+</div>
+
+<div class="max-w-6xl mx-auto mt-8">
+
+    <!-- FORM -->
+    <div class="bg-white p-6 rounded shadow mb-8">
+        <h2 class="text-xl font-semibold mb-4 text-gray-700">Add new plant</h2>
+
+        <form action="/add" method="POST" class="grid grid-cols-2 gap-4">
+
+            <input name="treename" placeholder="Tree name"
+                class="border rounded px-3 py-2">
+
+            <input name="description" placeholder="Description"
+                class="border rounded px-3 py-2">
+
+            <!-- INPUT IMAGE -->
+            <input name="image" placeholder="Image link (https://...)"
+                class="border rounded px-3 py-2 col-span-2">
+
+            <!-- PREVIEW -->
+            <img id="preview" class="h-32 rounded hidden col-span-2 object-cover">
+
+            <div class="col-span-2 flex gap-4 mt-2">
+                <button class="bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded">
+                    + Add plant
+                </button>
+
+                <a href="/reset"
+                    class="bg-red-400 hover:bg-red-500 text-white px-6 py-2 rounded">
+                    Reset
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <!-- LIST TREE -->
+    <div class="grid grid-cols-4 gap-6">
+
+        <% trees.forEach(tree => { %>
+            <div class="bg-white rounded shadow hover:shadow-lg transition p-3">
+
+                <img src="<%= tree.image %>" 
+                     onerror="this.src='/images/image.png'"
+                     class="h-40 w-full object-cover rounded">
+
+                <h3 class="mt-3 font-semibold text-gray-700">
+                    <%= tree.treename %>
+                </h3>
+
+                <p class="text-sm text-gray-500 mt-1">
+                    <%= tree.description %>
+                </p>
+
+                <button class="mt-3 w-full bg-green-500 text-white py-1 rounded hover:bg-green-600">
+                    See details
+                </button>
+
+            </div>
+        <% }) %>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<%- include('../partials/footer') %>
+
+<!-- SCRIPT PREVIEW -->
+<script>
+const input = document.querySelector('input[name="image"]');
+const preview = document.getElementById('preview');
+
+input.addEventListener('input', function () {
+    const url = this.value;
+
+    if (url.startsWith('http')) {
+        preview.src = url;
+        preview.classList.remove('hidden');
+    } else {
+        preview.classList.add('hidden');
+    }
+});
+</script>
+
+</body>
+</html>
